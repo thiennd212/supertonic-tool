@@ -1,4 +1,8 @@
 @echo off
+REM Force UTF-8 stdout so server can log non-ASCII text (Vietnamese, Korean, ...) without crashing.
+REM Without this, print() with non-cp1252 chars raises UnicodeEncodeError -> request silently dropped.
+set PYTHONIOENCODING=utf-8
+chcp 65001 >nul
 title Supertonic TTS Server
 echo ============================================
 echo   Supertonic TTS WebSocket Server

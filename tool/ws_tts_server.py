@@ -220,13 +220,14 @@ class TTSEngine:
         import numpy as np
         from helper import Style
 
-        # Group by voice (batch requires same style)
-        indexed = sorted(enumerate(items), key=lambda x: x[1][2])
+        # Group by (voice, speed) — TTS batch needs identical speed for all items in a call.
+        # Speed bucketed to 2 decimals so near-identical speeds still batch together.
+        indexed = sorted(enumerate(items), key=lambda x: (x[1][2], round(x[1][3], 2)))
         results = [None] * len(items)
         t0 = time.perf_counter()
 
         from itertools import groupby
-        for voice_key, group in groupby(indexed, key=lambda x: x[1][2]):
+        for (voice_key, speed_bucket), group in groupby(indexed, key=lambda x: (x[1][2], round(x[1][3], 2))):
             group = list(group)
             style = self.voices.get(voice_key.upper(), self.voices.get("M1"))
             texts, langs = [], []
@@ -242,7 +243,8 @@ class TTSEngine:
 
             for attempt in range(3):
                 try:
-                    wav, dur = self.tts.batch(texts, langs, batch_style, total_step=8, speed=1.05)
+                    # Use the actual speed from request (server previously hardcoded 1.05).
+                    wav, dur = self.tts.batch(texts, langs, batch_style, total_step=8, speed=speed_bucket)
                     break
                 except Exception as e:
                     if attempt < 2:

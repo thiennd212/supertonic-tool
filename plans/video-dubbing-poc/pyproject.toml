@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "video-dub"
+version = "0.1.0"
+description = "Local pipeline: subtitled video -> translated + dubbed video (Whisper ASR + Argos/Google/DeepL MT + Supertonic TTS + FFmpeg mix)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "thiennd" }]
+keywords = ["video", "dubbing", "tts", "translation", "whisper", "supertonic"]
+
+dependencies = [
+    "websockets>=12.0",
+    "srt>=3.5.3",
+    "argostranslate>=1.9.6",
+    "deep-translator>=1.11.4",
+    "pydub>=0.25.1",
+    "pyrubberband>=0.4.0",
+    "librosa>=0.10.0",
+    "soundfile>=0.12.1",
+    "numpy>=1.26.0",
+    "faster-whisper>=1.1.0",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+# Backend (FastAPI server for the web-editor UI)
+server = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "python-multipart>=0.0.9",
+]
+# LLM translators (length-aware, much better quality than Argos/Google)
+llm = [
+    "ollama>=0.4",                  # local LLM via Ollama (free, offline)
+    "google-genai>=1.0",            # Gemini Flash (free tier) — modern SDK
+    "groq>=0.9",                    # Groq cloud (free tier)
+]
+
+[project.scripts]
+video-dub = "video_dub:main"
+
+[tool.setuptools]
+# Distribute video_dub.py as top-level module (not a package)
+py-modules = ["video_dub"]
+
+[project.urls]
+Repository = "https://github.com/thiennd212/supertonic-tool"
