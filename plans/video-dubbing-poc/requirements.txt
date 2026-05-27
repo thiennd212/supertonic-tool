@@ -1,0 +1,7 @@
+# PoC video dubbing — minimal deps
+websockets>=12.0
+srt>=3.5.3
+argostranslate>=1.9.6        # offline translation (free, ~200 MB models per pair)
+deep-translator>=1.11.4      # API option (Google/DeepL free tier)
+pydub>=0.25.1                # audio manipulation
+pyrubberband>=0.4.0          # time-stretch keep pitch (also in py/ already)

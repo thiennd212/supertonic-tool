@@ -67,3 +67,39 @@ Thumbs.db
 
 # --- Fork-private dev scripts (not for upstream / public repo) ---
 tool/sync_upstream.bat
+
+# Local API keys & secrets (loaded by video_dub CLI + web-editor backend)
+.env
+*.env.local
+
+# Whisper / video-dub intermediate caches
+.*-dub/
+*.whisper.wav
+
+# Ad-hoc smoke/test scripts in plans/ root
+plans/smoke-test-*.py
+plans/test-*.py
+plans/*.wav
+
+# Iteration render logs + intermediate output videos
+plans/video-dubbing-poc/samples/render-*.log
+plans/video-dubbing-poc/samples/*-vi-v*.mp4
+plans/video-dubbing-poc/samples/*-vi-balanced.mp4
+plans/video-dubbing-poc/samples/*-vi-final.mp4
+plans/video-dubbing-poc/samples/*-vi-fixed.mp4
+plans/video-dubbing-poc/samples/*-vi-natural.mp4
+plans/video-dubbing-poc/samples/*-vi-split.mp4
+plans/video-dubbing-poc/samples/*-vi-whisper.mp4
+plans/video-dubbing-poc/samples/*-vi-duck.mp4
+plans/video-dubbing-poc/samples/cli-test-output.mp4
+
+# Backend job workspaces (recreated at runtime)
+web-editor/backend/jobs/
+web-editor/.voice-samples/
+
+# .venv used to be in plans/video-dubbing-poc/ (path-specific shadow)
+plans/video-dubbing-poc/.venv/
+
+# More intermediate render outputs
+plans/video-dubbing-poc/samples/*-vi-groq*.mp4
+plans/video-dubbing-poc/samples/sample-zh-vi.mp4
